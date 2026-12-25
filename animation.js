@@ -12,7 +12,7 @@ background.width = 2880
 background.height = 1620
 const base = background.getContext('2d')
 base.scale(1.5,1.5)
-base.fillStyle = '#b3e6f7'
+base.fillStyle = '#D8F2FA'
 base.fillRect(0,0,1920,1080)
 const trace = d3.geoPath(projection,base)
 function paint(shape,fill,stroke,width){
@@ -23,9 +23,9 @@ function paint(shape,fill,stroke,width){
   base.lineWidth=width
   base.stroke()
 }
-paint(atlas.world,'#84b897','#487e70',.85)
-paint(atlas.africa,'#ff9026','#a44b08',2)
-paint(atlas.russia,'#096ff4','#0547aa',2)
+paint(atlas.world,'#B7DCC8','#487e70',.85)
+paint(atlas.africa,'#F4C542','#946A09',2)
+paint(atlas.russia,'#20B8D2','#006B80',2)
 paint(d3.geoGraticule().step([15,15])(),null,'#164e6d38',1)
 paint({type:'LineString',coordinates:Array.from({length:37},(_,i)=>[i*10-180,0])},null,'#16577577',1.7)
 
@@ -64,7 +64,7 @@ function draw(time){
   if(p>0){
     ctx.beginPath()
     path(atlas.russia)
-    ctx.fillStyle='rgba(210,233,250,'+(.68*ease(p*5))+')'
+    ctx.fillStyle='rgba(216,242,250,'+(.68*ease(p*5))+')'
     ctx.fill()
     ctx.beginPath()
     path(positionAt(p))
@@ -72,9 +72,9 @@ function draw(time){
     ctx.strokeStyle='white'
     ctx.lineWidth=5
     ctx.stroke()
-    ctx.fillStyle='#076aff'
+    ctx.fillStyle='#20B8D2'
     ctx.fill()
-    ctx.strokeStyle='#063e9d'
+    ctx.strokeStyle='#00566C'
     ctx.lineWidth=1.6
     ctx.stroke()
   }
